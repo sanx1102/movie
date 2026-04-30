@@ -15,11 +15,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [MovieController::class, 'index']);
-Route::get('/movie/{id}', [MovieController::class, 'detail']);
+Route::get('/movies/data', [MovieController::class, 'adminIndex'])->name('movies.data');
 Route::get('/movies/create', [MovieController::class, 'create']);
-Route::post('/movies/store', [MovieController::class, 'store']);
-Route::get('/movies/data', [MovieController::class, 'data']);
-Route::get('/movies/edit/{id}', [MovieController::class, 'form_edit']);
-
-Route::post('movies/{movie}/update', [MovieController::class, 'update'])->name('movies.update');
-Route::get('movies/delete/{id}', [MovieController::class, 'delete'])->name('movies.delete');
+Route::post('/movies', [MovieController::class, 'store']);
+Route::get('/movies/{id}', [MovieController::class, 'show']);
+Route::get('/movies/{id}/edit', [MovieController::class, 'edit']);
+Route::put('/movies/{id}', [MovieController::class, 'update']);
+Route::delete('/movies/{id}', [MovieController::class, 'delete'])->name('movies.delete');
