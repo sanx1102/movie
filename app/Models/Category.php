@@ -9,6 +9,8 @@ class Category extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['nama_kategori', 'keterangan'];
+
     public function movies()
     {
         return $this->hasMany(Movie::class);

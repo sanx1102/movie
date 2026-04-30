@@ -97,7 +97,7 @@ class MovieController extends Controller
             'sinopsis' => 'required|string',
             'tahun' => 'required|integer',
             'pemain' => 'required|string',
-            'foto_sampul' => $isCreate ? 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048' : 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'foto_sampul' => $isCreate ? 'required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120' : 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
         ];
     }
 }
